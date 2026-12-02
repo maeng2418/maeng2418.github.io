@@ -5,6 +5,7 @@ import { PostEditEntry } from '@/components/PostEditEntry'
 import BlogBackdrop from '@/components/blog/BlogBackdrop'
 import BackToTop from '@/components/post/BackToTop'
 import CodeBlocks from '@/components/post/CodeBlocks'
+import MermaidDiagram from '@/components/post/MermaidDiagram'
 import PostFooter, { type NavPost } from '@/components/post/PostFooter'
 import PostHeader from '@/components/post/PostHeader'
 import ReadingProgress from '@/components/post/ReadingProgress'
@@ -92,6 +93,7 @@ export default async function PostDetailPage({ params }: PageProps) {
               dangerouslySetInnerHTML={{ __html: post.html }}
             />
             <CodeBlocks />
+            <MermaidDiagram postSlug={post.slug} />
             <PostFooter
               url={`${SITE_URL}/posts/${post.slug}/`}
               title={post.title}

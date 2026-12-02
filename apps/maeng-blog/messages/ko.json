@@ -58,7 +58,8 @@
     "progressAria": "읽기 진행률",
     "author": "프론트엔드 엔지니어. 놀유니버스 STAY FE팀.",
     "portfolio": "포트폴리오 →",
-    "authorName": "김명성"
+    "authorName": "김명성",
+    "mermaidError": "다이어그램을 그리지 못해 Mermaid 원본을 보여줍니다."
   },
   "editor": {
     "appTitle": "포스트 편집기",
