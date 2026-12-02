@@ -1,6 +1,7 @@
 // 마크다운 렌더 파이프라인 — REQ-BLOG-004 (research.md §2 결론: plain-markdown, MDX 배제)
 // remark-parse → gfm → math → emoji → remark-rehype(allowDangerousHtml)
 // → rehype-raw(레거시 인라인 HTML 보존) → slug(헤딩 앵커) → katex
+// → mermaid(```mermaid 펜스 → 클라이언트 렌더용 figure)
 // → rehype-pretty-code(shiki 단일 테마, 빌드타임 하이라이트) → stringify
 //
 // @MX:NOTE: [AUTO] shiki는 세밀 번들(fine-grained bundle)로 구성한다 — Cloudflare
@@ -30,6 +31,7 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 import { rehypeCollectHeadings, type Heading } from './headings'
+import { rehypeMermaid } from './mermaid'
 
 import cssLang from '@shikijs/langs/css'
 import htmlLang from '@shikijs/langs/html'
@@ -71,6 +73,8 @@ const processor = unified()
   .use(rehypeSlug)
   .use(rehypeCollectHeadings)
   .use(rehypeKatex)
+  // shiki 보다 먼저 — mermaid 원문을 plaintext 로 하이라이트하지 않도록 (mermaid.ts 주석 참고)
+  .use(rehypeMermaid)
   .use(rehypePrettyCode, rehypePrettyCodeOptions)
   .use(rehypeStringify)
 

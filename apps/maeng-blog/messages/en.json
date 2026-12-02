@@ -58,7 +58,8 @@
     "progressAria": "Reading progress",
     "author": "Frontend engineer at NOL Universe, STAY FE team.",
     "portfolio": "Portfolio →",
-    "authorName": "Myeongseong Kim"
+    "authorName": "Myeongseong Kim",
+    "mermaidError": "Couldn't draw this diagram, so the Mermaid source is shown instead."
   },
   "editor": {
     "appTitle": "Post editor",

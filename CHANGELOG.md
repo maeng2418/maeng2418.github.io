@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### Added (Mermaid 다이어그램 렌더러)
+
+- **` ```mermaid ` 펜스 → 다이어그램 렌더**: 마크다운 본문의 mermaid 코드 펜스를 실제 SVG 다이어그램으로 그린다. rehype 단계(`apps/maeng-blog/src/lib/content/mermaid.ts`)에서 shiki 하이라이트보다 먼저 `figure.mermaid-block` + 원문 폴백으로 치환하고, 브라우저에서 `mermaid` 를 dynamic import 해 SVG 로 교체한다(`apps/maeng-blog/src/components/post/MermaidDiagram.tsx`) — 빌드 러너에 헤드리스 브라우저가 없는 GitHub Pages 정적 export(`next build`) 환경을 그대로 유지하기 위한 선택이며, 기존 코드 블록·KaTeX·목차 렌더 경로는 건드리지 않는다
+- **테마·반응형**: 라이트/다크 디자인 토큰에 맞춘 mermaid 테마 변수를 주입하고 `data-theme` 수동 전환·시스템 선호 변경 시 다시 그린다. viewport 보다 넓은 그림은 축소하지 않고 그림 상자 안에서 가로 스크롤
+- **폴백**: JS 비활성·mermaid 로딩 실패·문법 오류 시에는 서버가 남긴 원문 코드와 안내 문구가 그대로 보인다(빈 상자 없음)
+
 ### Fixed (SPEC-MAENGV2-PORTFOLIO-SCROLL-007)
 
 - **커리어 카드 휠 트랩 제거**: `.pf-career-card`의 `position:absolute; overflow-y:auto` 내부 스크롤 컨테이너를 제거하고 grid 자연 높이 스택으로 교체 — 휠 입력이 카드 내부에 갇히지 않고 페이지 스크럽으로 일관되게 소비됨 (`apps/maeng-blog/src/app/globals.css`)
