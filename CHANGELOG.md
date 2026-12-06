@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### Changed (커스텀 도메인 blog.maeng.dev)
+
+- **사이트 기준 URL 일원화**: `apps/maeng-blog/src/lib/site.ts`의 `SITE_URL` 기본값을 `https://blog.maeng.dev`로 바꾸고 `NEXT_PUBLIC_SITE_URL` 환경변수로 덮어쓸 수 있게 했다. canonical·`sitemap.xml`·`robots.txt`·게시글 공유 URL·RSS 가 모두 이 상수 하나를 소비한다
+- **RSS 후처리 스크립트**: `scripts/generate-rss.mjs`의 `readSiteUrl()`가 `NEXT_PUBLIC_SITE_URL`을 우선 사용하고, 없을 때는 `site.ts` 기본값을 파싱한다(후행 슬래시 정규화 포함)
+- **배포 워크플로**: `Deploy Pages`는 코드 기본값(`https://blog.maeng.dev`)을 그대로 쓰므로 워크플로 수정은 필요 없다 — 배포처를 바꿀 때는 `NEXT_PUBLIC_SITE_URL`을 빌드 환경에 주입한다
+- **포트폴리오 링크**: 포트폴리오 히어로의 사이트 링크(ko/en) 표기와 주소를 `blog.maeng.dev`로 정리
+- 참고: GitHub Pages는 GitHub Actions 배포 시 저장소의 `CNAME` 파일을 읽지 않으므로, 커스텀 도메인은 저장소 Settings › Pages에서 설정하고 DNS는 `blog` CNAME → `maeng2418.github.io`(DNS only)로 연결한다
+
 ### Added (Mermaid 다이어그램 렌더러)
 
 - **` ```mermaid ` 펜스 → 다이어그램 렌더**: 마크다운 본문의 mermaid 코드 펜스를 실제 SVG 다이어그램으로 그린다. rehype 단계(`apps/maeng-blog/src/lib/content/mermaid.ts`)에서 shiki 하이라이트보다 먼저 `figure.mermaid-block` + 원문 폴백으로 치환하고, 브라우저에서 `mermaid` 를 dynamic import 해 SVG 로 교체한다(`apps/maeng-blog/src/components/post/MermaidDiagram.tsx`) — 빌드 러너에 헤드리스 브라우저가 없는 GitHub Pages 정적 export(`next build`) 환경을 그대로 유지하기 위한 선택이며, 기존 코드 블록·KaTeX·목차 렌더 경로는 건드리지 않는다
