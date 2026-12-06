@@ -11,12 +11,17 @@ import matter from 'gray-matter'
 
 const APP_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-/** src/lib/site.ts 의 SITE_URL 상수 재사용 (읽기 전용 — PRESERVE 계약) */
+/** src/lib/site.ts 의 SITE_URL 상수 재사용 (읽기 전용 — PRESERVE 계약)
+ *  빌드 환경의 NEXT_PUBLIC_SITE_URL 이 있으면 그 값이 우선이고, 없으면 site.ts 의 기본값을 파싱한다. */
 export function readSiteUrl(appRoot = APP_ROOT) {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL
+  if (fromEnv) return fromEnv.replace(/\/+$/, '')
   const source = readFileSync(join(appRoot, 'src', 'lib', 'site.ts'), 'utf8')
-  const match = /SITE_URL\s*=\s*'([^']+)'/.exec(source)
+  const match =
+    /SITE_URL\s*=\s*process\.env\.NEXT_PUBLIC_SITE_URL\s*\?\?\s*'([^']+)'/.exec(source) ??
+    /SITE_URL\s*=\s*'([^']+)'/.exec(source)
   if (!match) throw new Error('SITE_URL constant not found in src/lib/site.ts')
-  return match[1]
+  return match[1].replace(/\/+$/, '')
 }
 
 /** src/lib/content/date.ts parseLenientDate 계약 승계 — 한 자리 월/일 수용 */
