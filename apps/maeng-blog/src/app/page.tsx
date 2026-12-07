@@ -9,6 +9,7 @@ import { ALL_CATEGORY, buildCategoryOptions } from '@/lib/content/list'
 // 서버(빌드타임)에서 콘텐츠를 읽고, 히어로 모션/필터/글로우는 클라이언트 컴포넌트가 담당.
 
 // canonical — REQ-BLOG-011 (layout metadataBase 기준 절대 URL 해석)
+// openGraph·twitter 는 layout 의 사이트 기본 카드(og:url '/')를 그대로 상속한다.
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }

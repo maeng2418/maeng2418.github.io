@@ -14,6 +14,7 @@ import { IS_SERVER_TARGET } from '@/build-target'
 import { getAdjacentPosts, getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/content/loader'
 import type { PostMeta } from '@/lib/content/types'
 import { SITE_URL } from '@/lib/site'
+import { postOpenGraph, siteTwitter } from '@/lib/seo'
 import 'katex/dist/katex.min.css'
 
 // 포스트 상세 (`/posts/[...slug]`) — REQ-BLOG-004
@@ -39,13 +40,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/posts/${post.slug}/` }, // REQ-BLOG-011
-    openGraph: {
+    // 페이지별 카드 — 부모(layout)의 사이트 기본 openGraph 를 통째로 교체하므로
+    // siteName·locale·og:url·대표 이미지까지 postOpenGraph 가 한 번에 채운다.
+    openGraph: postOpenGraph({
       title: post.title,
       description: post.excerpt,
-      type: 'article',
+      url: `/posts/${post.slug}/`,
       publishedTime: post.date.toISOString(),
       ...(post.thumbnail ? { images: [{ url: post.thumbnail }] } : {}),
-    },
+    }),
+    twitter: siteTwitter({
+      title: post.title,
+      description: post.excerpt,
+      ...(post.thumbnail ? { images: [post.thumbnail] } : {}),
+    }),
   }
 }
 

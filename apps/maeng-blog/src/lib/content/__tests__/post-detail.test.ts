@@ -60,5 +60,10 @@ describe('포스트 메타데이터 (Next Metadata API 입력)', () => {
     expect(meta.title).toBe('Node.js 디버깅')
     expect(meta.description).toBeTruthy()
     expect(meta.openGraph?.title).toBe('Node.js 디버깅')
+    // 페이지별 카드 — 사이트 공통 필드(siteName·locale·og:url)와 X 카드가 함께 실린다
+    expect(meta.openGraph?.siteName).toBe('MAENG')
+    expect(meta.openGraph?.locale).toBe('ko_KR')
+    expect(meta.openGraph?.url).toBe('/posts/nodejs/debugging/')
+    expect(meta.twitter).toMatchObject({ card: 'summary_large_image' })
   })
 })
